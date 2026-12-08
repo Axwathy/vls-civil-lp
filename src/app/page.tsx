@@ -6,7 +6,7 @@ import { EnquiryForm } from "../components/enquiry-form";
 import { Icon } from "../components/icons";
 import { TrainingGallery } from "../components/training-gallery";
 import { Reveal } from "../components/reveal";
-import { closing, faqs, hero, mentors, programme, revision, site, teaching } from "../content/civil-judge";
+import { admission, closing, faqs, hero, mentors, programme, revision, site, teaching } from "../content/civil-judge";
 import styles from "./page.module.css";
 
 const stageIcons = ["write", "gavel", "people"] as const;
@@ -139,12 +139,19 @@ export default function Home() {
         <section className={styles.enquiry} aria-labelledby="admission-title">
           <div className={`container section ${styles.admissionGrid}`}>
             <div className={styles.admissionIntro} data-reveal>
-              <p className="eyebrow">Admission Enquiry</p>
-              <h2 id="admission-title">Take the Next Step in Your Civil Litigation Learning.</h2>
-              <p>Share your details to receive the upcoming batch information and admission guidance from VLS Law Academy.</p>
-              <div className={styles.admissionPhoto}>
-                <Image src="/images/gallery/session-9237.webp" alt="A VLS Law Academy instructor leading a classroom discussion" fill sizes="(max-width: 959px) 88vw, (max-width: 1350px) 42vw, 550px" />
+              <div className={styles.admissionCopy}>
+                <p className="eyebrow">{admission.eyebrow}</p>
+                <h2 id="admission-title">
+                  {admission.titlePrefix}{" "}
+                  <span className={styles.admissionHighlight}>{admission.titleHighlight}</span>
+                </h2>
+                <p className={styles.admissionDescription}>{admission.description}</p>
               </div>
+              <ul className={styles.admissionHighlights} aria-label="Civil Judge programme highlights">
+                {admission.highlights.map((item) => (
+                  <li key={item}><span>{item}</span></li>
+                ))}
+              </ul>
             </div>
             <EnquiryForm />
           </div>

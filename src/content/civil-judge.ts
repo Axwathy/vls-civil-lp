@@ -20,9 +20,9 @@ export const site = {
     { label: "Courses", href: academy + "/courses" },
     { label: "Contact", href: academy + "/contact" },
     { label: "Terms", href: academy + "/terms-and-conditions" },
-    { label: "Privacy Policy", href: academy + "/privacy-policy" },
   ],
   privacy: academy + "/privacy-policy",
+  copyright: "© 2026 VLS Law Academy. All rights reserved.",
   cta: "Get batch details",
 };
 
@@ -132,4 +132,16 @@ export const faqs = [
 export const closing = {
   title: "Which stage are you preparing for?",
   description: "Whether you’re planning your first week of Prelims study or getting ready for the Viva Voce, speak to VLS about the batch that fits your preparation.",
+};
+
+export const admission = {
+  eyebrow: "ADMISSION ENQUIRY",
+  titlePrefix: "Take the Next Step in Your",
+  titleHighlight: "Civil Judge Preparation",
+  description: "Get details about Tamil Nadu Civil Judge coaching, upcoming batches, fees and class options at VLS Law Academy.",
+  highlights: [
+    "Prelims, Mains & Viva Voce",
+    "Academic Guidance",
+    "Online & Chennai Classes",
+  ],
 };

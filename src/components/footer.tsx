@@ -31,6 +31,10 @@ export function Footer() {
         </div>
         <p className={styles.footerPhones}><PhoneLinks /></p>
       </div>
+      <div className={`container ${styles.footerBottom}`}>
+        <p className={styles.footerCopyright}>{site.copyright}</p>
+        <a href={site.privacy}>Privacy Policy</a>
+      </div>
     </footer>
   );
 }
