@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { GalleryMotion } from "./gallery-motion";
 import styles from "./training-gallery.module.css";
 
@@ -23,10 +24,10 @@ const rows = [
 export function TrainingGallery() {
   return (
     <section className={styles.gallery} aria-label="VLS Law Academy training photographs">
-      <div className={`container ${styles.frame}`}>
+      <div className={styles.frame}>
         <div className={styles.viewport} tabIndex={0} role="region" aria-label="Photo gallery">
           {rows.map((row) => (
-            <div className={styles.track} key={row[0][0]}>
+            <div className={styles.track} key={row[0][0]} style={{ "--tile-count": row.length } as CSSProperties}>
               {[false, true].map((copy) => (
                 <ul key={String(copy)} className={copy ? `${styles.row} ${styles.copy}` : styles.row} aria-hidden={copy || undefined}>
                   {row.map(([file, alt]) => (
@@ -37,7 +38,7 @@ export function TrainingGallery() {
                         fill
                         loading="eager"
                         fetchPriority="low"
-                        sizes="(max-width: 340px) 152px, (max-width: 420px) 46vw, (max-width: 600px) 192px, (max-width: 820px) 160px, (max-width: 1400px) 20vw, 272px"
+                        sizes="(min-width: 960px) max(22vw, clamp(22rem, min(50vw, 74svh), 55rem)), clamp(14rem, 60vw, 24rem)"
                         className={file === "classroom-1" ? styles.portrait : undefined}
                       />
                     </li>

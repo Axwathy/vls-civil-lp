@@ -33,9 +33,9 @@ export default function Home() {
                 <a className={`button ${styles.secondary}`} href="#programme">{hero.secondary}<span aria-hidden="true">↓</span></a>
               </div>
             </div>
-            <div className={styles.heroPhoto}>
-              <Image src="/images/gallery/classroom-7.webp" alt="An instructor discussing civil procedure with students at VLS Law Academy" fill sizes="(max-width: 700px) 88vw, (max-width: 1350px) 49vw, 675px" fetchPriority="high" loading="eager" />
-            </div>
+          </div>
+          <div className={styles.heroPhoto}>
+            <Image src="/images/gallery/classroom-7.webp" alt="An instructor discussing civil procedure with students at VLS Law Academy" fill sizes="(max-width: 800px) 100vw, 68vw" fetchPriority="high" loading="eager" />
           </div>
         </section>
         <ul className={`container ${styles.hours}`}>
@@ -48,7 +48,7 @@ export default function Home() {
         </ul>
 
         <section className={styles.programme} id="programme" aria-labelledby="programme-title">
-          <div className="container section">
+          <div className={`container section ${styles.programmeInner}`}>
             <h2 id="programme-title" data-reveal>{programme.title}</h2>
             <div className={styles.stageGrid}>
               {programme.stages.map((stage, index) => (
@@ -85,6 +85,9 @@ export default function Home() {
         <section className={styles.revision} aria-labelledby="revision-title">
           <div className={`container section ${styles.revisionGrid}`}>
             <h2 id="revision-title" data-reveal>{revision.title}</h2>
+            <div className={styles.revisionPhoto} data-reveal>
+              <Image src="/images/gallery/session-9235.webp" alt="VLS Law Academy students working on class material" fill sizes="(max-width: 700px) 86vw, (max-width: 1300px) 44vw, 570px" />
+            </div>
             <div className={styles.topics}>
               {revision.topics.map(({ title, description }, index) => (
                 <article className={styles.topic} data-reveal key={title}>
@@ -105,7 +108,7 @@ export default function Home() {
             {mentors.people.map(({ name, portrait, bio }) => (
               <article className={styles.mentor} data-reveal key={name}>
                 <div className={styles.mentorPhoto}>
-                  <Image src={portrait} alt={name} fill sizes="(max-width: 485px) 48vw, (max-width: 1100px) 150px, 185px" />
+                  <Image src={portrait} alt={name} fill sizes="(max-width: 380px) 55vw, (max-width: 820px) 36vw, (max-width: 959px) 20vw, (max-width: 1380px) 22vw, 300px" />
                 </div>
                 <div className={styles.mentorBio}><h3>{name}</h3><p>{bio}</p></div>
               </article>
@@ -133,9 +136,19 @@ export default function Home() {
           </div>
         </section>
 
-        <div className={styles.enquiry}>
-          <div className="container section"><EnquiryForm /></div>
-        </div>
+        <section className={styles.enquiry} aria-labelledby="admission-title">
+          <div className={`container section ${styles.admissionGrid}`}>
+            <div className={styles.admissionIntro} data-reveal>
+              <p className="eyebrow">Admission Enquiry</p>
+              <h2 id="admission-title">Take the Next Step in Your Civil Litigation Learning.</h2>
+              <p>Share your details to receive the upcoming batch information and admission guidance from VLS Law Academy.</p>
+              <div className={styles.admissionPhoto}>
+                <Image src="/images/gallery/session-9237.webp" alt="A VLS Law Academy instructor leading a classroom discussion" fill sizes="(max-width: 959px) 88vw, (max-width: 1350px) 42vw, 550px" />
+              </div>
+            </div>
+            <EnquiryForm />
+          </div>
+        </section>
       </main>
       <Footer />
       <ContactRail />

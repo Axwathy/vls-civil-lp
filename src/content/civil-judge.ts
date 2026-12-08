@@ -104,7 +104,7 @@ export const mentors = {
       bio: "Former Vice-Chancellor, Tamil Nadu Dr. Ambedkar Law University. Between 1997 and 2016, he trained more than 7,000 aspirants for the Tamil Nadu Judicial Services examination.",
     },
     {
-      name: "Dr. Sivakumar", portrait: "/images/mentors/sivakumar.webp",
+      name: "Dr. Sivakumar", portrait: "/images/mentors/sivakumar-aligned.webp",
       bio: "An advocate in Chennai, Dr. Sivakumar has trained more than 250 Tamil Nadu Judicial Services aspirants. His teaching experience also includes law and public administration for civil services candidates.",
     },
   ],

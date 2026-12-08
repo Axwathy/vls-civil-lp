@@ -1,24 +1,30 @@
 .gallery {
   background: var(--maroon);
-  padding-block: clamp(.8rem, 2vw, 1.65rem);
+  display: grid;
+  align-content: center;
+  padding-block: clamp(1rem, 4.5svh, 3.5rem);
 }
 
-.frame { position: relative; }
+.frame {
+  position: relative;
+  min-width: 0;
+  margin-inline: clamp(.65rem, 2.4vw, 2.75rem) var(--safe-right);
+}
 .viewport {
   display: grid;
   gap: var(--photo-gap);
   overflow: clip;
-  --photo-gap: clamp(.4rem, .85vw, .75rem);
-  --photo-width: clamp(10rem, 19.5vw, 17rem);
+  --photo-gap: clamp(.5rem, 1.4vw, 1.2rem);
+  --photo-width: clamp(14rem, 60vw, 24rem);
 }
 
 .track {
   display: flex;
   width: max-content;
-  animation: slide var(--duration, 45s) linear infinite;
+  animation: slide var(--duration, 14s) linear infinite;
 }
 
-.track:first-child { --duration: 52s; animation-direction: reverse; }
+.track:first-child { --duration: 17s; animation-direction: reverse; }
 
 .row {
   display: flex;
@@ -32,7 +38,7 @@
   position: relative;
   flex: none;
   width: var(--photo-width);
-  aspect-ratio: 2.65;
+  aspect-ratio: 16 / 9;
   border: 1px solid #ffffff80;
   border-radius: 9px;
   overflow: hidden;
@@ -68,6 +74,21 @@
   .viewport { overflow-x: auto; scrollbar-color: var(--gold) var(--maroon); }
 }
 
-@media (max-width: 600px) {
-  .viewport { --photo-width: clamp(9.5rem, 46vw, 12rem); }
+@media (min-width: 960px) {
+  .gallery { min-block-size: 100svh; }
+  .viewport { --photo-width: max(22vw, clamp(22rem, min(50vw, 74svh), 55rem)); }
+  .track { --duration: 23s; }
+  .track:first-child { --duration: 28s; }
+}
+
+@supports (animation-duration: calc(3s * (1px / 1px))) {
+  /* Match the original slider's three-second linear advance at each breakpoint. */
+  .viewport { --original-advance: 100vw; }
+  .track { animation-duration: calc(3s * var(--tile-count) * ((var(--photo-width) + var(--photo-gap)) / var(--original-advance))); }
+  @media (min-width: 992px) {
+    .viewport { --original-advance: calc(200vw / 3); }
+  }
+  @media (min-width: 1200px) {
+    .viewport { --original-advance: calc(100vw / 3); }
+  }
 }
