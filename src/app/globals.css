@@ -34,8 +34,8 @@ button, summary { cursor: pointer; }
 [id] { scroll-margin-top: 1.25rem; }
 
 .container {
-  width: min(calc(100% - var(--gutter) * 2), var(--container));
-  margin-inline: auto;
+  margin-inline-start: max(var(--gutter), calc((100% - var(--container)) / 2));
+  margin-inline-end: max(var(--gutter), var(--safe-right), calc((100% - var(--container)) / 2));
 }
 
 .section { padding-block: var(--section-space); }

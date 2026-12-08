@@ -1,0 +1,22 @@
+import { site } from "../content/civil-judge";
+import { Icon } from "./icons";
+import styles from "./contact-rail.module.css";
+
+const channels = [
+  { icon: "phone", label: `Call ${site.phones[0].label}`, href: site.phones[0].href },
+  { icon: "whatsapp", label: `WhatsApp ${site.phones[0].label}`, href: "https://wa.me/919500207811" },
+  { icon: "youtube", label: "VLS Law Academy on YouTube", href: "https://www.youtube.com/@VLSLAWACADEMY" },
+  { icon: "instagram", label: "VLS Law Academy on Instagram", href: "https://www.instagram.com/vlslawacademy/" },
+] as const;
+
+export function ContactRail() {
+  return (
+    <nav className={styles.rail} aria-label="Contact and social links">
+      {channels.map(({ icon, label, href }) => (
+        <a key={icon} className={styles[icon]} href={href} aria-label={label}>
+          <Icon name={icon} />
+        </a>
+      ))}
+    </nav>
+  );
+}

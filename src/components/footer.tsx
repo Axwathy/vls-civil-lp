@@ -27,8 +27,9 @@ export function Footer() {
           <nav aria-label="Academy links">
             <ul>{site.footer.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
           </nav>
-          <p><PhoneLinks /></p>
+
         </div>
+        <p className={styles.footerPhones}><PhoneLinks /></p>
       </div>
     </footer>
   );

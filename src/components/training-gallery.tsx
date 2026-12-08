@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GalleryMotion } from "./gallery-motion";
 import styles from "./training-gallery.module.css";
 
 const rows = [
@@ -22,22 +23,31 @@ const rows = [
 export function TrainingGallery() {
   return (
     <section className={styles.gallery} aria-label="VLS Law Academy training photographs">
-      <div className={styles.scroller} tabIndex={0} role="region" aria-label="Scrollable photo gallery">
-        {rows.map((row, index) => (
-          <ul key={index} className={styles.row}>
-            {row.map(([file, alt]) => (
-              <li key={file} className={styles.photo}>
-                <Image
-                  src={`/images/gallery/${file}.webp`}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 600px) 66vw, (max-width: 1100px) 37vw, 25vw"
-                  className={file === "classroom-1" ? styles.portrait : undefined}
-                />
-              </li>
-            ))}
-          </ul>
-        ))}
+      <div className={`container ${styles.frame}`}>
+        <div className={styles.viewport} tabIndex={0} role="region" aria-label="Photo gallery">
+          {rows.map((row) => (
+            <div className={styles.track} key={row[0][0]}>
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} className={copy ? `${styles.row} ${styles.copy}` : styles.row} aria-hidden={copy || undefined}>
+                  {row.map(([file, alt]) => (
+                    <li key={file} className={styles.photo}>
+                      <Image
+                        src={`/images/gallery/${file}.webp`}
+                        alt={copy ? "" : alt}
+                        fill
+                        loading="eager"
+                        fetchPriority="low"
+                        sizes="(max-width: 340px) 152px, (max-width: 420px) 46vw, (max-width: 600px) 192px, (max-width: 820px) 160px, (max-width: 1400px) 20vw, 272px"
+                        className={file === "classroom-1" ? styles.portrait : undefined}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          ))}
+        </div>
+        <GalleryMotion />
       </div>
     </section>
   );
