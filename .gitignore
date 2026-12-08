@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+coverage/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+output/playwright/
+.playwright-cli/

@@ -1,0 +1,18 @@
+:root {
+  --red: #b20a0a;
+  --deep-red: #8b0000;
+  --white: #fff;
+  --black: #000;
+  --ink: #171717;
+  --rose: #ffe9e9;
+  --blush: #f9f2f2;
+  --footer: #ececec;
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--white));
+  --line: color-mix(in srgb, var(--ink) 17%, var(--white));
+  --input-line: color-mix(in srgb, var(--ink) 52%, var(--white));
+  --tint: color-mix(in srgb, var(--blush) 65%, var(--white));
+  --container: 1260px;
+  --gutter: clamp(1rem, 4.2vw, 4rem);
+  --section-space: clamp(3.5rem, 7vw, 6.5rem);
+  --radius: 5px;
+}
