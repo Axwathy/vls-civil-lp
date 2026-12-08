@@ -147,6 +147,14 @@ export default function Home() {
                 </h2>
                 <p className={styles.admissionDescription}>{admission.description}</p>
               </div>
+              <div className={styles.admissionPhoto}>
+                <Image
+                  src="/images/gallery/session-9237.webp"
+                  alt="A VLS Law Academy instructor leading a classroom discussion with aspirants"
+                  fill
+                  sizes="(max-width: 959px) 88vw, (max-width: 1350px) 42vw, 550px"
+                />
+              </div>
               <ul className={styles.admissionHighlights} aria-label="Civil Judge programme highlights">
                 {admission.highlights.map((item) => (
                   <li key={item}><span>{item}</span></li>
